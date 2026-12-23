@@ -49,12 +49,12 @@ Check out live demo: [https://flotiq-nextjs-event-2.netlify.app](https://flotiq-
    yarn install
    ```
    
-5. **Flotiq codegen - install SDK**
+5. **Flotiq SDK - generate types**
 
-   This package simplifies Typescript Fetch API integration for your Flotiq project, tailored to your Flotiq account 
-   data.
-   
-   To install Flotiq SDK you can use flotiq-nextjs-setup CLI, that will not only seamlessly generate SDK for your Next.js project, but will also add content cache revalidation endpoint, handle draft mode for unpublished content on Flotiq and more. To use the flotiq-nextjs-setup CLI simply run the setup:
+   This project uses the [Flotiq API SDK](https://github.com/flotiq/flotiq-api-js-sdk) (`@flotiq/flotiq-api-sdk`), a type-safe
+   client for the Flotiq API. Types for the content types on your Flotiq account are kept in `flotiq-api.d.ts`.
+
+   To add Flotiq to your own Next.js project you can use the flotiq-nextjs-setup CLI. It will not only install the SDK and generate types, but will also add a content cache revalidation endpoint, handle draft mode for unpublished content on Flotiq and more. To use the flotiq-nextjs-setup CLI simply run the setup:
 
    ```bash
    npx flotiq-nextjs-setup
@@ -62,24 +62,25 @@ Check out live demo: [https://flotiq-nextjs-event-2.netlify.app](https://flotiq-
 
    If you want to read more about our flotiq-nextjs-setup CLI, refer to our [Flotiq NextJS docs](https://flotiq.com/docs/Universe/nextjs/nextjs-setup/).
 
-   If instead you prefer to install only Flotiq SDK, manually, do the following steps:
-   
+   In this project the SDK is already installed. To generate types for the content types on your account, make sure `FLOTIQ_API_KEY` is set in your `.env` file and run:
+
    ```bash
-   npx flotiq-codegen-ts generate --compiled-js
+   npx flotiq-api-typegen
    ```
 
-   Now, in your project, you can use the `FlotiqApi` class for easy and convenient communication with the Flotiq API.
+   Now you can use the `Flotiq` class for easy and type-safe communication with the Flotiq API:
 
    ```javascript
-      import {FlotiqApi} from '../flotiqApi/index';
-      
-      const api = new FlotiqApi(apiKey);
-   ```
-   
-   Examples of its usage can be found in the `lib/event.js` file of this project or can be explored in the
-   [flotiq-codegen-ts repository](https://github.com/flotiq/flotiq-codegen-ts)
+   import { Flotiq } from '@flotiq/flotiq-api-sdk';
 
-   _Note: If you make any changes (additions or deletions) to the `content type definitions` in your Flotiq account, you will need to rerun `npx flotiq-codegen-ts generate --compiled-js` command._
+   const api = new Flotiq({ apiKey: process.env.FLOTIQ_API_KEY });
+   const response = await api.content.event.list({ limit: 10 });
+   ```
+
+   Examples of its usage can be found in the `lib/event.js` file of this project or in the
+   [Flotiq API SDK repository](https://github.com/flotiq/flotiq-api-js-sdk).
+
+   _Note: If you make any changes (additions or deletions) to the `content type definitions` in your Flotiq account, rerun `npx flotiq-api-typegen` to update `flotiq-api.d.ts`._
 
 6. **Start developing.**
 
@@ -99,8 +100,8 @@ Check out live demo: [https://flotiq-nextjs-event-2.netlify.app](https://flotiq-
 
    You can now easily manage your content using [Flotiq editor](https://editor.flotiq.com)
    
-   _Note: If you are using `FlotiqApi` generated from `flotiq-codegen-ts` remember to rerun `npx flotiq-codegen-ts generate --compiled-js`
-   command after changes (additions or edits) to the `content type definitions` in your Flotiq_
+   _Note: After changes (additions or edits) to the `content type definitions` in your Flotiq account, rerun `npx flotiq-api-typegen`
+   to update the types in `flotiq-api.d.ts`._
 
 ## Deploy
 
