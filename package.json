@@ -2,7 +2,7 @@
   "name": "flotiq-nextjs-event-2",
   "private": true,
   "description": "Flotiq NextJS event starter",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "license": "MIT",
   "author": "Flotiq team <helo@flotiq.com> (https://flotiq.com/)",
   "scripts": {
