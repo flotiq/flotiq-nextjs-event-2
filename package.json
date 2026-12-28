@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@flotiq/flotiq-api-sdk": "^1.1.2",
-    "@fontsource/lato": "^5.3.0",
+    "@fontsource/lato": "^6.0.0",
     "@headlessui/react": "^2.2.10",
     "@heroicons/react": "1.0.6",
     "@popperjs/core": "^2.11.8",
