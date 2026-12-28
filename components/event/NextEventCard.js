@@ -49,18 +49,18 @@ const NextEventCard = ({
             </div>
             <Card.Body
                 additionalClasses={[
-                    '!basis-7/12 flex flex-col justify-between !p-5 md:!pd-10 bg-light-gray',
+                    'basis-7/12! flex flex-col justify-between p-5! md:!pd-10 bg-light-gray',
                 ]}
             >
                 <p>{date.replace('T', ' ')}</p>
                 <Card.Title
-                    additionalClasses={['font-normal !text-xl my-3']}
+                    additionalClasses={['font-normal text-xl! my-3']}
                 >
                     {name}
                 </Card.Title>
                 <Card.Text
                     additionalClasses={[
-                        'line-clamp-4 lg:line-clamp-3 !my-0',
+                        'line-clamp-4 lg:line-clamp-3 my-0!',
                     ]}
                 >
                     {excerpt}

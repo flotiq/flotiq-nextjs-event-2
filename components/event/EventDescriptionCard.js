@@ -8,7 +8,7 @@ const EventDescriptionCard = ({ name, headerImage, date, description, address, p
         rounded="none"
         additionalClasses={['w-full flex flex-wrap mb-10 my-10']}
     >
-        <div className="flex !basis-1/6 lg:!basis-1/12 flex-col
+        <div className="flex basis-1/6! lg:basis-1/12! flex-col
             basis-1/12 font-light relative bg-light-gray"
         >
             <p className="w-full px-1 md:px-3 py-7 text-xs md:text-base
@@ -23,8 +23,8 @@ const EventDescriptionCard = ({ name, headerImage, date, description, address, p
         <div className="flex flex-wrap basis-5/6 lg:basis-11/12">
             <Card.Body
                 additionalClasses={[
-                    'flex flex-col justify-between !p-5 md:!p-10 !basis-full '
-                    + 'lg:!basis-1/2 bg-light-gray font-light',
+                    'flex flex-col justify-between p-5! md:p-10! basis-full! '
+                    + 'lg:basis-1/2! bg-light-gray font-light',
                 ]}
             >
                 <p>
@@ -48,7 +48,7 @@ const EventDescriptionCard = ({ name, headerImage, date, description, address, p
             <Card.Img
                 src={headerImage}
                 alt={name}
-                additionalClasses={['block lg:hidden !w-full']}
+                additionalClasses={['block lg:hidden w-full!']}
             />
         </div>
     </Card>
