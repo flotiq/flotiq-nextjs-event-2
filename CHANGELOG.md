@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dependabot updates: eslint-config-next 16.4.2 #26360
+- Dependabot updates: eslint-config-next 16.5.1 (with next 16.5.1, a security release) #26360
 
 ## v1.1.0
 
