@@ -31,7 +31,7 @@ const EventCards = ({ events, headerText }) => {
     return (
         <div className="max-w-7xl mt-6 mb-6 mx-auto px-4 py-4 sm:px-6 lg:px-8 xl:px-0">
             <div className="flex flex-col items-center md:items-start justify-start">
-                <Header additionalClasses={['mb-5 !font-normal']}>
+                <Header additionalClasses={['mb-5 font-normal!']}>
                     {headerText}
                 </Header>
             </div>

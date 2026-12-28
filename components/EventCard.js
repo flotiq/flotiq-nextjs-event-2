@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 const PastEventLabel = ({ date }) => (
     <div
-        className="flex !basis-1/6 md:!basis-1/12 flex-col justify-center items-center
+        className="flex basis-1/6! md:basis-1/12! flex-col justify-center items-center
             basis-1/12 border-solid border border-gray font-light relative"
     >
         <p
@@ -24,7 +24,7 @@ const PastEventLabel = ({ date }) => (
 
 const FeaturedEventLabel = ({ date }) => (
     <div
-        className="flex !basis-1/6 lg:!basis-1/12 flex-col justify-center items-center
+        className="flex basis-1/6! lg:basis-1/12! flex-col justify-center items-center
             basis-1/12 border-solid border-2 border-primary font-light relative"
     >
         <p
@@ -44,7 +44,7 @@ const FeaturedEventLabel = ({ date }) => (
 
 const FutureEventLabel = ({ date }) => (
     <div
-        className="flex !basis-1/6 md:!basis-1/12 flex-col justify-center items-center
+        className="flex basis-1/6! md:basis-1/12! flex-col justify-center items-center
             basis-1/12 border-solid border border-primary font-light relative"
     >
         <p className="text-center">
@@ -90,8 +90,8 @@ const CustomEventCard = ({
                         additionalClasses={[
                             [
                                 'flex flex-col justify-between',
-                                '!p-5 md:!pd-10 !basis-full',
-                                'lg:!basis-1/2 bg-light-gray',
+                                'p-5! md:!pd-10 basis-full!',
+                                'lg:basis-1/2! bg-light-gray',
                                 'order-2 lg:order-1',
                             ].join(' '),
                         ]}
@@ -101,7 +101,7 @@ const CustomEventCard = ({
                             {name}
                         </Card.Title>
                         <Card.Text
-                            additionalClasses={['line-clamp-4 !my-0']}
+                            additionalClasses={['line-clamp-4 my-0!']}
                         >
                             {excerpt}
                         </Card.Text>
@@ -110,7 +110,7 @@ const CustomEventCard = ({
                             <p>{price}</p>
                         </div>
                     </Card.Body>
-                    <div className="basis-full lg:basis-1/2 !order-1 lg:!order-2">
+                    <div className="basis-full lg:basis-1/2 order-1! lg:order-2!">
                         <Card.Img
                             src={headerImage}
                             alt={name}
